@@ -83,7 +83,7 @@
   async function play(){
     if(!playing) return;
     try {await els.video.play();els.playOverlay.hidden=true;}
-    catch {els.playOverlay.hidden=false;}
+    catch (error) {if(error.name !== 'AbortError' && playing && els.video.paused) els.playOverlay.hidden=false;}
   }
   function loadPage(n,first=false){
     pageIdx=clamp(n);const p=pages[pageIdx];
@@ -126,11 +126,10 @@
     els.pauseLabel.textContent=playing?'PAUSE':'PLAY';
     els.pauseButton.setAttribute('aria-label',playing?'Pause animation':'Resume animation');
   }
-  els.video.addEventListener('canplay',()=>{els.video.classList.add('is-ready');if(playing)play();});
+  els.video.addEventListener('canplay',()=>{els.video.classList.add('is-ready');});
   els.video.addEventListener('error',()=>{
     if(els.video.error){els.playOverlay.hidden=true;toast('Animation is temporarily unavailable. Please try again later.');}
   });
-  els.video.addEventListener('click',togglePause);
   els.pauseButton.addEventListener('click',togglePause);
   els.playOverlay.addEventListener('click',()=>{playing=true;els.pauseSymbol.textContent='Ⅱ';els.pauseLabel.textContent='PAUSE';play();});
   els.prev.addEventListener('click',()=>go(pageIdx-1));els.prevRail.addEventListener('click',()=>go(pageIdx-1));
