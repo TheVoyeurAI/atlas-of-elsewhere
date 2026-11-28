@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0d1745">
+  <meta name="description" content="The Voyeur AI — Atlas of Elsewhere, Issue 001. An animated, self-contained digital art journal of 29 pages.">
+  <title>ATLAS OF ELSEWHERE · ISSUE 001 — Living Edition</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="topbar">
+      <div class="identity">
+        <button class="iconbutton menu-trigger" id="openToc" aria-label="Open page directory" title="Pages">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+        <span class="identity-line"></span>
+        <div class="brand"><span class="brand-eyebrow">THE VOYEUR AI</span><strong>ATLAS <span>OF ELSEWHERE</span></strong></div>
+      </div>
+      <div class="topbar-end"><span class="issue-stamp">VOLUME I <i>/</i> ISSUE 001</span><span class="edition-label">LIVING EDITION</span><button id="shareButton" class="iconbutton" aria-label="Share journal" title="Share journal"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.9l7.5-4.7M8.2 13.1l7.5 4.7"/></svg></button></div>
+    </header>
+
+    <div class="content">
+      <div id="tocBackdrop" class="toc-backdrop" hidden></div>
+      <aside class="directory" id="toc" aria-label="Page directory">
+        <div class="directory-heading"><div><span class="overline">THE COMPLETE COLLECTION</span><h2>Pages <em>01—29</em></h2></div><button class="iconbutton close-toc" id="closeToc" aria-label="Close directory">✕</button></div>
+        <div class="directory-intro">Twenty-nine moving pages.<br>One chromatic archive.</div>
+        <div class="directory-scroll" id="pageDirectory"></div>
+        <div class="directory-foot"><div class="mini-spectrum"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span>12 CHARACTERS · 77 ORIGINAL FRAMES</span></div>
+      </aside>
+
+      <main class="reading" id="reader">
+        <div class="reading-heading">
+          <div class="reading-heading-text"><span class="overline" id="pageMeta">CHROMATIC ARCHIVE / 001</span><h1 id="pageTitle">Atlas of Elsewhere</h1><p id="pageKicker">A Visual Journal of Imagined Worlds</p></div>
+          <div class="reading-actions"><button id="pauseButton" class="text-action" aria-label="Pause animation"><span id="pauseSymbol">Ⅱ</span><span id="pauseLabel">PAUSE</span></button><button class="text-action" id="fullscreenButton" aria-label="Fullscreen"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5m13 5h5v-5"/></svg><span>FULLSCREEN</span></button></div>
+        </div>
+        <div class="reading-body" id="readingBody">
+          <div class="backlight"></div>
+          <div class="paper-wrap" id="paperWrap">
+            <div class="paper" id="paper" aria-label="Current magazine page">
+              <img id="pagePoster" class="page-poster" src="posters/PAGE_001.webp" alt="Magazine page" draggable="false">
+              <video id="pageVideo" class="page-video" muted autoplay loop playsinline webkit-playsinline preload="metadata" poster="posters/PAGE_001.webp" aria-label="Animated magazine page"></video>
+              <div class="index-hotspots" id="indexHotspots" aria-label="Click a character card to jump to their first gallery page"></div>
+              <div class="turn-sheet" id="turnSheet" aria-hidden="true"></div>
+            </div>
+            <div class="page-edge" aria-hidden="true"></div>
+          </div>
+          <button class="page-rail page-rail-prev" id="prevRail" aria-label="Previous page" title="Previous page">‹</button>
+          <button class="page-rail page-rail-next" id="nextRail" aria-label="Next page" title="Next page">›</button>
+          <button id="playOverlay" class="play-overlay" hidden><span>▶</span> TAP TO PLAY</button>
+        </div>
+        <div class="reader-footer">
+          <div class="footer-nav-group">
+            <button id="prevButton" class="navbutton" aria-label="Previous page"><span class="nav-arrow">←</span><span class="nav-text">PREVIOUS</span></button>
+            <div class="page-number"><strong id="pageCurrent">01</strong><span>/</span><span id="pageTotal">29</span></div>
+            <button id="nextButton" class="navbutton" aria-label="Next page"><span class="nav-text">NEXT</span><span class="nav-arrow">→</span></button>
+          </div>
+          <div class="progress-controls"><input id="pageSlider" type="range" min="1" max="29" value="1" aria-label="Go to page"><div class="progress-caption"><span>START OF ARCHIVE</span><span id="readStatus">MOTION · 6 S LOOP</span><span>LAST FRAME</span></div></div>
+        </div>
+      </main>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </div>
+  <script src="pages.js"></script>
+  <script src="reader.js"></script>
+</body>
+</html>
