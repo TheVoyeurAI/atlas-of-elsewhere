@@ -17,3 +17,10 @@
 
 @media(max-height:660px){.paper-wrap{width:min(100%, calc((100dvh - 221px)*.70703));}}
 
+/* Let the available reading area determine the page size, including fullscreen. */
+.paper-wrap{width:min(100%, calc((100dvh - 210px)*.70703))}
+#readingBody:fullscreen{padding:0}
+#readingBody:fullscreen .paper-wrap{width:min(100vw, calc(100dvh * .70703));max-height:100dvh}
+@media(max-width:780px){.reading-body{padding-left:4px;padding-right:4px}.paper-wrap{width:min(100%, calc((100dvh - 240px)*.70703))}.page-rail{z-index:6}}
+@media(max-width:780px){#readingBody:fullscreen .paper-wrap{width:min(100vw, calc(100dvh * .70703))}}
+
