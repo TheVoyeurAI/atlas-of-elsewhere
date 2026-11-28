@@ -16,3 +16,4 @@
 #readingBody:fullscreen{background:radial-gradient(ellipse at center,#263b81,#080f33 67%);display:flex;align-items:center;justify-content:center;padding:3vh 9vw}#readingBody:fullscreen .paper-wrap{width:min(94vw, calc(94vh*.70703));height:auto;max-height:94vh}#readingBody:fullscreen .page-rail-prev{left:2vw}#readingBody:fullscreen .page-rail-next{right:2vw}
 
 @media(max-height:660px){.paper-wrap{width:min(100%, calc((100dvh - 221px)*.70703));}}
+
